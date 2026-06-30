@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hey Love ♡</title>
+
+<style>
+body {
+    margin: 0;
+    overflow-x: hidden;
+    background: radial-gradient(circle at top, #0b0b1a, #050510);
+    color: white;
+    font-family: 'Arial', sans-serif;
+}
+
+/* ⭐ Stars */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+}
+.stars::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: moveStars 60s linear infinite;
+    opacity: 0.2;
+}
+@keyframes moveStars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-500px); }
+}
+
+/* 💗 Floating hearts */
+.heart {
+    position: absolute;
+    color: #ff4da6;
+    animation: floatUp 6s linear infinite;
+    font-size: 20px;
+    opacity: 0.7;
+}
+@keyframes floatUp {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+/* ✨ Title */
+.title {
+    text-align: center;
+    font-size: 40px;
+    margin-top: 40px;
+    color: #ff66cc;
+    text-shadow: 0 0 20px #ff66cc;
+}
+
+/* 💻 Code box */
+.code-box {
+    width: 80%;
+    margin: 30px auto;
+    background: #111;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 20px #ff4da6;
+    font-family: monospace;
+}
+
+/* 💌 Letter */
+.letter {
+    width: 80%;
+    margin: 20px auto;
+    padding: 20px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    box-shadow: 0 0 15px #ff4da6;
+    line-height: 1.6;
+}
+
+/* 🩷 Cards */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px;
+}
+.card {
+    width: 200px;
+    padding: 15px;
+    background: rgba(255, 77, 166, 0.1);
+    border: 1px solid #ff4da6;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 10px #ff4da6;
+}
+
+/* 💖 Button */
+.button {
+    display: block;
+    margin: 30px auto;
+    padding: 15px 25px;
+    background: #ff4da6;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 18px;
+    box-shadow: 0 0 20px #ff4da6;
+    cursor: pointer;
+}
+
+/* 🌸 Footer */
+footer {
+    text-align: center;
+    margin: 40px 0;
+    opacity: 0.7;
+}
+
+/* ✨ Cursor sparkle */
+.sparkle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sparkle 0.6s linear forwards;
+}
+@keyframes sparkle {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(0); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<h1 class="title">Hey Love ♡</h1>
+
+<div class="code-box" id="code"></div>
+
+<div class="letter">
+    I just want you to know that you are my favorite part of every day.  
+    No matter what happens, you always feel like home to me. ♡
+</div>
+
+<div class="cards">
+    <div class="card">You make me smile</div>
+    <div class="card">My safe place</div>
+    <div class="card">My favorite person</div>
+    <div class="card">I love you endlessly</div>
+</div>
+
+<button class="button">Forever & Always ♡</button>
+
+<footer>
+♡ Made with all my love, just for you ♡
+</footer>
+
+<script>
+// 💗 Floating hearts generator
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+// 💻 Typing animation
+const codeText = 
+`const message = "Hai Cayang ♡";
+}
+
+console.log(message);`;
+
+let i = 0;
+function typeCode() {
+    if (i < codeText.length) {
+        document.getElementById("code").innerHTML += codeText.charAt(i);
+        i++;
+        setTimeout(typeCode, 40);
+    }
+}
+typeCode();
+
+// ✨ Mouse sparkle effect
+document.addEventListener("mousemove", function(e) {
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+    sparkle.style.left = e.pageX + "px";
+    sparkle.style.top = e.pageY + "px";
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 600);
+});
+</script>
+
+</body>
+</html>
